@@ -1,0 +1,107 @@
+
+# Configuração do Ambiente
+
+## Introdução
+Esta seção fornece instruções detalhadas para configurar e executar o backend do **ZloHub** localmente ou em um ambiente de produção. O backend é baseado em Spring Boot e utiliza PostgreSQL como banco de dados. Antes de iniciar, certifique-se de atender aos pré-requisitos mencionados abaixo.
+
+---
+
+## Pré-requisitos
+
+1. **Java 17**:
+   - Certifique-se de que o Java 17 está instalado e configurado no ambiente.
+   - Verifique a versão instalada:
+     ```bash
+     java -version
+     ```
+
+2. **Maven**:
+   - Ferramenta de build utilizada para gerenciar dependências do projeto.
+   - Verifique a versão instalada:
+     ```bash
+     mvn -version
+     ```
+
+3. **PostgreSQL**:
+   - Banco de dados relacional utilizado pelo projeto.
+   - Certifique-se de que o PostgreSQL está instalado e em execução.
+   - Crie um banco de dados chamado `zloHub`.
+
+4. **IDE de sua preferência**:
+   - Recomenda-se utilizar IntelliJ IDEA ou Eclipse.
+
+---
+
+## Configuração do `application.properties`
+
+O arquivo `application.properties` está localizado no diretório `src/main/resources` do projeto. As propriedades abaixo devem ser configuradas de acordo com o ambiente:
+
+### 1. **Configuração da Conexão com o Banco de Dados**
+Atualize as propriedades de conexão do banco de dados com as credenciais e o endereço corretos:
+
+```properties
+spring.datasource.url=jdbc:postgresql://<hostDoBanco>:<portaDoBanco>/zloHub
+spring.datasource.username=<usuarioDoBanco>
+spring.datasource.password=<senhaDoBancoPG>
+```
+
+- **hostDoBanco**: O endereço ou IP do banco de dados (ex.: `localhost` para uso local).
+- **portaDoBanco**: Porta padrão do PostgreSQL (ex.: `5432`).
+- **usuarioDoBanco**: Usuário configurado no PostgreSQL.
+- **senhaDoBancoPG**: Senha configurada para o usuário.
+
+### 2. **Alterar Porta do Servidor (opcional)**
+Por padrão, o backend é executado na porta `5000`. Caso seja necessário alterar, modifique a seguinte propriedade:
+
+```properties
+server.port=5000
+```
+
+Substitua `5000` por qualquer porta disponível no seu sistema.
+
+---
+
+## Configurando o Ambiente Localmente
+
+1. **Clone o Repositório**:
+   - Faça o clone do projeto em sua máquina local:
+     ```bash
+     git clone https://github.com/seu-usuario/zlohub-back.git
+     cd zlohub-back
+     ```
+
+2. **Configure o Banco de Dados**:
+   - Crie um banco chamado `zloHub`:
+     ```sql
+     CREATE DATABASE zloHub;
+     ```
+
+3. **Atualize o `application.properties`**:
+   - Configure as credenciais do banco e, se necessário, a porta do servidor.
+
+4. **Compile e Execute o Projeto**:
+   - Compile o projeto com Maven:
+     ```bash
+     mvn clean install
+     ```
+   - Execute o servidor Spring Boot:
+     ```bash
+     mvn spring-boot:run
+     ```
+
+---
+
+## Testando o Projeto
+
+### 1. **Testar Conexão ao Banco de Dados**
+Certifique-se de que o backend está conectado ao banco de dados e funcionando corretamente:
+- Verifique os logs no terminal ao iniciar o servidor.
+
+### 2. **Testar Endpoints**:
+Utilize uma ferramenta como Postman ou Insomnia para enviar requisições aos endpoints configurados. Consulte a [seção Endpoints e Casos de Uso](./Endpoints-e-Casos-de-Uso) para detalhes.
+
+---
+
+## Conclusão
+
+Seguindo as etapas acima, o backend do ZloHub estará configurado para rodar tanto em ambientes locais quanto em produção. Certifique-se de validar a conexão com o banco de dados e realizar testes iniciais para garantir o funcionamento correto.
