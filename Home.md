@@ -10,3 +10,4 @@ O **ZloHub - Backend** é a aplicação responsável por gerenciar toda a lógic
 4. [Segurança e Escalabilidade](./Seguranca-e-Escalabilidade)
 5. [Relatório de Qualidade](./Relatorio-de-Qualidade)
 6. [Diagramas do Sistema](./Diagramas-do-Sistema)
+7. [Modelagem C4](./Modelagem-C4)
