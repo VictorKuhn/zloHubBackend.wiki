@@ -2,6 +2,8 @@
 
 O **ZloHub - Backend** é a aplicação responsável por gerenciar toda a lógica de negócios da plataforma ZloHub, projetada para conectar cuidadores e responsáveis por pessoas dependentes. Este backend oferece funcionalidades como criação de vagas, candidatura de cuidadores e gerenciamento de perfis, operando com foco em eficiência e escalabilidade.
 
+[Documentação Técnica RFC do Projeto](https://docs.google.com/document/d/11Tobzwm5-JkiURC2DJRTKl8LARjj46NG/edit?usp=sharing&ouid=113156827946997430842&rtpof=true&sd=true)
+
 ## Estrutura da Wiki
 
 1. [Visão Geral](./Visao-Geral)
